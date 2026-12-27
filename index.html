@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#090c11">
+  <title>MOUNTAIN RUSH — Alpine Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">MR</span>
+      <span>MOUNTAIN<span class="orange"> RUSH</span>
+        <small>ALPINE MOTORSPORT</small>
+      </span>
+    </div>
+    <div class="top-actions">
+      <span id="weatherLabel">CLEAR • DAY</span>
+      <button id="pauseBtn" class="icon-btn">Ⅱ</button>
+    </div>
+  </header>
+
+  <section id="mainMenu" class="screen">
+    <div class="hero-copy">
+      <div class="eyebrow">THE MOUNTAINS ARE CALLING</div>
+      <h1>OWN THE<br><span>ASCENT.</span></h1>
+      <p>One road. Endless elevation. Find your line through the world's most beautiful mountain pass.</p>
+      <div class="menu-actions">
+        <button id="startBtn" class="primary">START DRIVING <b>→</b></button>
+        <button id="garageBtn" class="secondary">GARAGE</button>
+        <button id="openSettings" class="secondary">SETTINGS</button>
+      </div>
+      <div class="menu-foot">OPEN ROAD EXPERIENCE <i></i> BUILD 0.9.1</div>
+    </div>
+    <div class="hero-meta">
+      <span>01 / 07</span>
+      <span>ALPINE HIGHWAY</span>
+    </div>
+  </section>
+
+  <section id="garage" class="panel hidden">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">YOUR COLLECTION</div>
+        <h2>THE GARAGE</h2>
+      </div>
+      <button class="close-btn" data-close>✕</button>
+    </div>
+
+    <div class="car-preview">
+      <div id="carSwatch" class="car-swatch"></div>
+      <div>
+        <div class="eyebrow">SELECTED VEHICLE</div>
+        <h3 id="carName">Vortex R</h3>
+        <p id="carDesc">All-wheel drive • Balanced performance</p>
+      </div>
+    </div>
+
+    <div class="car-list" id="carList"></div>
+
+    <div class="custom-row">
+      <label>PAINT FINISH
+        <input id="paint" type="color" value="#e65b25">
+      </label>
+      <label>RIM STYLE
+        <select id="rimStyle">
+          <option value="sport">Sport</option>
+          <option value="dark">Stealth</option>
+          <option value="bright">Machined</option>
+        </select>
+      </label>
+    </div>
+
+    <button id="garageDrive" class="primary full">DRIVE THIS CAR →</button>
+  </section>
+
+  <section id="settings" class="panel hidden">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">TUNE YOUR EXPERIENCE</div>
+        <h2>SETTINGS</h2>
+      </div>
+      <button class="close-btn" data-close>✕</button>
+    </div>
+
+    <label class="setting">Weather
+      <select id="weatherSelect">
+        <option value="clear">Clear</option>
+        <option value="rain">Rain</option>
+        <option value="fog">Mountain fog</option>
+      </select>
+    </label>
+
+    <label class="setting">Time of day
+      <select id="timeSelect">
+        <option value="day">Day</option>
+        <option value="sunset">Sunset</option>
+        <option value="night">Night</option>
+      </select>
+    </label>
+
+    <label class="setting">Driving assists
+      <select id="assistSelect">
+        <option value="on">On</option>
+        <option value="off">Off</option>
+      </select>
+    </label>
+
+    <button id="settingsApply" class="primary full">APPLY SETTINGS</button>
+  </section>
+
+  <section id="pauseMenu" class="screen modal hidden">
+    <div class="modal-card">
+      <div class="eyebrow">TAKE A BREATHER</div>
+      <h2>PAUSED</h2>
+      <button id="resumeBtn" class="primary full">RESUME DRIVE</button>
+      <button id="restartBtn" class="secondary full">RESTART RUN</button>
+      <button id="menuBtn" class="secondary full">MAIN MENU</button>
+    </div>
+  </section>
+
+  <section id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="mode-chip" id="modeLabel">FREE ROAM</div>
+      <div class="timer" id="timer">00:00.0</div>
+      <div class="checkpoint" id="checkpoint">FOLLOW THE ROAD</div>
+    </div>
+
+    <div class="hud-right">
+      <div class="speed-wrap">
+        <div class="speed">
+          <span id="speed">000</span>
+          <small>KM/H</small>
+        </div>
+        <div class="gearbox">
+          <b id="gear">1</b>
+          <small>GEAR</small>
+        </div>
+      </div>
+
+      <div class="rpm">
+        <div class="rpm-track"><div id="rpmFill"></div></div>
+        <span>RPM</span>
+      </div>
+
+      <div class="nitro">
+        <div class="nitro-label">NITRO <b id="nitroPct">100%</b></div>
+        <div class="nitro-track"><div id="nitroFill"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="controls-hint">
+        WASD / ARROWS <span>DRIVE</span>
+        &nbsp; SPACE <span>HANDBRAKE</span>
+        &nbsp; SHIFT <span>NITRO</span>
+        &nbsp; C <span>CAMERA</span>
+      </div>
+      <div class="mini-map">
+        <canvas id="map" width="150" height="150"></canvas>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </section>
+
+  <div id="mobileControls" class="hidden">
+    <div class="steer">
+      <button data-key="ArrowLeft">◀</button>
+      <button data-key="ArrowRight">▶</button>
+    </div>
+    <div class="pedals">
+      <button data-key="ArrowUp">▲</button>
+      <button data-key="ArrowDown">▼</button>
+      <button data-key="ShiftLeft">N₂O</button>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
